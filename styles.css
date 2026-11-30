@@ -8,25 +8,45 @@
 }
 
 *{
+    box-sizing: border-box;
     color:rgba(3, 6, 1, 0.8)
 }
 
 body{
     margin: 0;
-    background-color: rgba(228, 234, 225, 0.8);
-}
-#title{
-    font-size: clamp(10rem, 12vw, 20rem);
-
+    background-image: url("assets/static.gif");
+    background-color: rgba(228, 234, 225, 0.9);
+    background-blend-mode: lighten;
 }
 
 #hero{
-    min-height: 100dvh;
-    padding: 4rem 5%;
-    font-family: "Cabinet Grotesk";
-    font-size: clamp(1rem, 3vw, 20rem);
-    align-items: center;
-    box-sizing: border-box;
-    width: 100%;
     height: 100dvh;
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    padding: 4rem 5%;
+    font-family: "Cabinet Grotesk", sans-serif;
+}
+
+#title{
+    font-size: clamp(5rem, 12vw, 12rem);
+    font-weight: 400;
+    letter-spacing: -0.065em;
+    line-height: 0.9;
+    margin: 0;
+}
+
+#subtitle{
+    align-self: center;
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 400;
+    letter-spacing: -0.045em;
+    line-height: 1.05;
+    margin: 0;
+}
+
+#description{
+    font-family: "Fragment Mono", monospace;
+    font-size: 1rem;
+    letter-spacing: 0.025em;
+    margin:0;
 }
