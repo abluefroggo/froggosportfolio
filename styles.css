@@ -50,3 +50,13 @@ body{
     letter-spacing: 0.025em;
     margin:0;
 }
+
+#navtree{
+    position: fixed;
+    top: 4rem;
+    right: 5%;
+    font-size: 1.35rem;
+    font-family: "Fragment Mono", monospace;
+    line-height: 1.50;
+
+}
