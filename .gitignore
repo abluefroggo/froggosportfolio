@@ -1,0 +1,5 @@
+
+# Ignore the wakatime stuff
+.wakatime-project
+#ignore macos stuff
+.DS_Store

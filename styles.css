@@ -1,0 +1,32 @@
+@font-face{
+    font-family: "Fragment Mono";
+    src:url("assets/fonts/Fragment_Mono/FragmentMono-Regular.ttf");
+}
+@font-face{
+    font-family: "Cabinet Grotesk";
+    src:url("assets/fonts/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Regular.otf");
+}
+
+*{
+    color:rgba(3, 6, 1, 0.8)
+}
+
+body{
+    margin: 0;
+    background-color: rgba(228, 234, 225, 0.8);
+}
+#title{
+    font-size: clamp(10rem, 12vw, 20rem);
+
+}
+
+#hero{
+    min-height: 100dvh;
+    padding: 4rem 5%;
+    font-family: "Cabinet Grotesk";
+    font-size: clamp(1rem, 3vw, 20rem);
+    align-items: center;
+    box-sizing: border-box;
+    width: 100%;
+    height: 100dvh;
+}
