@@ -7,22 +7,44 @@
     src:url("assets/fonts/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Regular.otf");
 }
 
+:root {
+    --bg-color:  rgba(228, 234, 225, 0.8);
+    --text-color: rgba(3, 6, 1, 0.8);
+}
+
+[data-theme="light"]{
+    --bg-color:  rgba(228, 234, 225, 0.8);
+    --text-color: rgba(3, 6, 1, 0.8);
+}
+[data-theme="dark"] {
+    --bg-color: rgba(8, 26, 32, 1);
+    --text-color: rgba(228, 234, 225, 1);
+}
+
 *{
     box-sizing: border-box;
-    color:rgba(3, 6, 1, 0.8)
+    color: var(--text-color);
 }
 
 body{
     margin: 0;
-    background-image: url("assets/static.gif");
-    background-color: rgba(228, 234, 225, 0.9);
-    background-blend-mode: lighten;
+    background-color: var(--bg-color);
+}
+body::before{
+    content:"";
+    position: fixed;
+    inset: 0;
+    background-image: url("assets/rgbStatic.gif"), url("assets/static.gif");
+    background-blend-mode: overlay;
+    opacity: 0.13;
+    pointer-events: none;
+    z-index: -1;
 }
 
 #hero{
     height: 100dvh;
     display: grid;
-    grid-template-rows: auto 1fr auto;
+    grid-template-rows: auto auto 1fr auto;
     padding: 4rem 5%;
     font-family: "Cabinet Grotesk", sans-serif;
 }
@@ -59,4 +81,22 @@ body{
     font-family: "Fragment Mono", monospace;
     line-height: 1.50;
 
+}
+.nav-link:hover{
+    color: rgba(69, 136, 111, 1);
+
+}
+
+.img-button{
+    width: 3dvh;
+    height: 3dvh;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+}
+.img-button img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
