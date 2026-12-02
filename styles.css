@@ -44,7 +44,7 @@ body::before{
 #hero{
     height: 100dvh;
     display: grid;
-    grid-template-rows: auto auto 1fr auto;
+    grid-template-rows: auto 1fr auto;
     padding: 4rem 5%;
     font-family: "Cabinet Grotesk", sans-serif;
 }
@@ -55,6 +55,10 @@ body::before{
     letter-spacing: -0.065em;
     line-height: 0.9;
     margin: 0;
+}
+.titlediv{
+    display: flex;
+    align-items: baseline;
 }
 
 #subtitle{
@@ -88,14 +92,17 @@ body::before{
 }
 
 .img-button{
-    width: 3dvh;
-    height: 3dvh;
+    display: inline-block;
+    vertical-align: baseline;
+    width: clamp(1rem, 3vw, 3rem);
+    height: clamp(1rem, 3vw, 3rem);
     border: none;
     background: transparent;
     padding: 0;
     cursor: pointer;
 }
 .img-button img{
+    margin-bottom: -1vw;
     width: 100%;
     height: 100%;
     object-fit: cover;

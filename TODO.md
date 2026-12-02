@@ -1,2 +1,10 @@
 - [ ] thing to do
 - [ ] Relearn web design ;-;
+- [ ] One click email copy button
+- [ ] lichess profile link :p
+- [ ] github
+- [ ] linkedin
+- [ ] chess widget/interactivity
+- [ ] transitions for light/dark themes
+- [ ] cycle characters/glyphs on text hover
+- [ ] replace static gits with something interactive
