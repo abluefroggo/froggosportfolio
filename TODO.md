@@ -6,5 +6,5 @@
 - [x] linkedin
 - [ ] chess widget/interactivity
 - [ ] transitions for light/dark themes
-- [ ] cycle characters/glyphs on text hover
-- [ ] replace static gits with something interactive
+- [x] cycle characters/glyphs on text hover
+- [ ] replace static gifs with something interactive

@@ -125,6 +125,13 @@ body::before{
     text-align: center;
 }
 
+#about-div{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 100dvw;
+    padding: 4rem 5%;
+}
+
 #contact-div{
     display: grid;
     grid-template-columns: 1fr 1fr;
