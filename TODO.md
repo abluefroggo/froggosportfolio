@@ -4,6 +4,11 @@
 - [x] lichess profile link :p
 - [x] github
 - [x] linkedin
+- [ ] awards section
+- [ ] projects section
+- [ ] currently working on/status indicator
+- [ ] colophon
+- [ ] guestbook thingy
 - [ ] chess widget/interactivity
 - [ ] transitions for light/dark themes
 - [x] cycle characters/glyphs on text hover

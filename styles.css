@@ -7,6 +7,10 @@
     src:url("assets/fonts/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Regular.otf");
 }
 
+html{
+    scroll-behavior: smooth;
+}
+
 :root {
     --bg-color:  rgba(228, 234, 225, 0.8);
     --text-color: rgba(3, 6, 1, 0.8);
@@ -58,6 +62,7 @@ body::before{
 }
 
 .section-title{
+    font-family: "Cabinet Grotesk", sans-serif;
     font-weight: 400;
     font-size: clamp(2rem, 6.7vw, 6.9rem);
     line-height: 0.5;
@@ -87,13 +92,18 @@ body::before{
 #navtree{
     text-decoration: none;
     position: fixed;
-    top: 4rem;
+    top: 2rem;
     right: 5%;
     font-size: 1.35rem;
     font-family: "Fragment Mono", monospace;
     line-height: 1.50;
 
 }
+
+.nav-link{
+    transition: color 400ms ease;
+}
+
 .nav-link:hover{
     color: rgba(69, 136, 111, 1);
 
@@ -122,20 +132,29 @@ body::before{
     cursor: pointer;
     font-family: "Fragment Mono";
     font-weight: 400;
-    text-align: center;
+    text-align: left;
+    transition: color 300ms ease;
+}
+
+.social-button:hover {
+    color: rgba(69, 136, 111, 1);
 }
 
 #about-div{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    width: 100dvw;
+    width: 100%;
     padding: 4rem 5%;
+}
+
+#about-div > div{
+    min-width: 0;
 }
 
 #contact-div{
     display: grid;
     grid-template-columns: 1fr 1fr;
-    width: 100dvw;
+    width: 100%;
     padding: 4rem 5%;
 }
 
@@ -153,4 +172,43 @@ body::before{
     font-size: 1rem;
     letter-spacing: 0.025em;
     margin:0;
+}
+
+.awards-scroll{
+    width: 90%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.scroll-track{
+    display: flex;
+    width: max-content;
+    animation: scrolling 20s linear infinite;
+
+}
+.scroll-track:hover{
+    animation-play-state: paused;
+}
+
+.scroll-group{
+    font-family: "Fragment Mono", monospace;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+    padding-right: 2.5rem;
+    padding-right: 1.5rem;
+}
+
+@keyframes scrolling {
+    from{
+        transform: translateX(0);
+    } to {
+        transform: translateX(-50%);
+    }
+}
+
+
+.colophon{
+    padding: 4rem 5%;
+    font-family: "Fragment Mono", monospace;
 }
