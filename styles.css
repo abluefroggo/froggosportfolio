@@ -88,13 +88,12 @@ body::before{
     margin: 0;
 }
 
-#description{
+p {
     font-family: "Fragment Mono", monospace;
     font-size: 1rem;
     letter-spacing: 0.025em;
     margin:0;
 }
-
 #navtree{
     text-decoration: none;
     position: fixed;
@@ -179,12 +178,16 @@ body::before{
     align-self: center;
 }
 
+.project-section{
+    padding: 0rem 2%;
+    display: grid;
+    grid-template-columns: 1fr 1fr 2fr;
+}
 
-.section-description{
-    font-family: "Fragment Mono", monospace;
-    font-size: 1rem;
-    letter-spacing: 0.025em;
-    margin:0;
+.project-section h3{
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
 }
 
 .awards-scroll{
