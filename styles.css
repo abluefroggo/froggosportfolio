@@ -73,6 +73,12 @@ body::before{
     align-items: baseline;
 }
 
+.bottom-div-hehe{
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+}
+
 #subtitle{
     align-self: center;
     font-size: clamp(2rem, 5vw, 4.5rem);
@@ -97,6 +103,8 @@ body::before{
     font-size: 1.35rem;
     font-family: "Fragment Mono", monospace;
     line-height: 1.50;
+    text-align: justify;
+    text-align-last: right;
 
 }
 
@@ -151,6 +159,11 @@ body::before{
     min-width: 0;
 }
 
+#projects-div{
+    width: 100%;
+    padding: 4rem 5%;
+}
+
 #contact-div{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -167,7 +180,7 @@ body::before{
 }
 
 
-#contact-description{
+.section-description{
     font-family: "Fragment Mono", monospace;
     font-size: 1rem;
     letter-spacing: 0.025em;
@@ -195,7 +208,6 @@ body::before{
     display: flex;
     align-items: center;
     gap: 1.5rem;
-    padding-right: 2.5rem;
     padding-right: 1.5rem;
 }
 
@@ -207,6 +219,15 @@ body::before{
     }
 }
 
+#coordisp{
+    position: fixed;
+    bottom: 12px;
+    right: 12px;
+    font-family: "Fragment Mono", monospace;
+    font-size: 13px;
+    pointer-events:none;
+
+}
 
 .colophon{
     padding: 4rem 5%;

@@ -31,7 +31,7 @@ darkModeButton.addEventListener('click', () => {
 
 
 
-const navlinks = document.querySelectorAll(".nav-link");
+const scramblers = document.querySelectorAll(".scrambler");
 const glyphs = ["█", "▓", "▒", "░"];
 
 async function scrambleText(el, cycles = 5, delayMs = 60) {
@@ -56,14 +56,20 @@ async function scrambleText(el, cycles = 5, delayMs = 60) {
 
 }
 
-navlinks.forEach(link => {
-  link.dataset.original = link.textContent;
-  link.addEventListener('mouseenter', () => {
-    scrambleText(link, 5, 60);
+scramblers.forEach(scramble => {
+  scramble.dataset.original = scramble.textContent;
+  scramble.addEventListener('mouseenter', () => {
+    scrambleText(scramble, 5, 60);
   });
 
-  link.addEventListener('mouseleave', () => {
-    link.dataset.runId = String((Number(link.dataset.runId) || 0) + 1);
-    link.textContent = link.dataset.original;
+  scramble.addEventListener('mouseleave', () => {
+    scramble.dataset.runId = String((Number(scramble.dataset.runId) || 0) + 1);
+    scramble.textContent = scramble.dataset.original;
   });
 });
+
+
+const coordsDisp = document.getElementById('coordisp');
+document.addEventListener('mousemove', (event) => {
+  coordsDisp.textContent = `(${event.clientX}, ${event.clientY})`;
+})

@@ -4,10 +4,10 @@
 - [x] lichess profile link :p
 - [x] github
 - [x] linkedin
-- [ ] awards section
+- [x] awards section
 - [ ] projects section
 - [ ] currently working on/status indicator
-- [ ] colophon
+- [x] colophon
 - [ ] guestbook thingy
 - [ ] chess widget/interactivity
 - [ ] transitions for light/dark themes
