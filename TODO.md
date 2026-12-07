@@ -5,7 +5,7 @@
 - [x] github
 - [x] linkedin
 - [x] awards section
-- [ ] projects section
+- [x] projects section
 - [ ] currently working on/status indicator
 - [x] colophon
 - [ ] guestbook thingy

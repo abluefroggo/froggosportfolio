@@ -1,3 +1,12 @@
+const options = {
+  timeZone: 'America/New_York',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false
+};
+const formatter = new Intl.DateTimeFormat('en-US', options);
+
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -68,8 +77,49 @@ scramblers.forEach(scramble => {
   });
 });
 
+title = document.getElementById('title');
+let f = title.textContent;
+title.dataset.original = "ABlueFroggo";
+let isScrambling = false;
+title.addEventListener('click', async () => {
+  if (isScrambling) return;
+  isScrambling = true;
+  try {
+    await scrambleText(title, 2, 60);
+  } finally {
+    await wait(800);
+    title.textContent = f;
+    isScrambling = false;
+  }
+})
+
 
 const coordsDisp = document.getElementById('coordisp');
 document.addEventListener('mousemove', (event) => {
-  coordsDisp.textContent = `(${event.clientX}, ${event.clientY})`;
+  const offset = new Date().getTimezoneOffset();
+  let formattedTime = formatter.format(new Date());
+  coordsDisp.textContent = `cursor: (${event.clientX}, ${event.clientY}) my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`;
 })
+
+const socialHandles = document.querySelectorAll(".social-handle");
+
+async function copyText(text) {
+  const type = "text/plain"
+  const clipboardItemData = {
+    [type]: text,
+  };
+  const clipboardItem = new ClipboardItem(clipboardItemData);
+  await navigator.clipboard.write([clipboardItem]);
+}
+
+socialHandles.forEach(handle => {
+  handle.dataset.original = handle.textContent;
+  handle.addEventListener('click', async () => {
+    try {
+      copyText(handle.textContent);
+      handle.textContent = "Copied! :D";
+      await wait(800);
+      handle.textContent = handle.dataset.original;
+    } catch (err) {}
+  });
+});

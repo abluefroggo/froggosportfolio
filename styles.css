@@ -147,6 +147,20 @@ p {
     color: rgba(69, 136, 111, 1);
 }
 
+.social-handle{
+    text-decoration: none;
+    display: inline-block;
+    cursor: pointer;
+    font-family: "Fragment Mono";
+    font-weight: 400;
+    text-align: left;
+    transition: color 300ms ease;
+}
+
+.social-handle:hover{
+    color: rgba(69, 136, 111, 1);
+}
+
 #about-div{
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -190,8 +204,19 @@ p {
     text-overflow: ellipsis;
 }
 
+.project-image{
+    width: 100%;
+    opacity: 70%;
+}
+
 .awards-scroll{
     width: 90%;
+    overflow: hidden;
+    white-space: nowrap;
+}
+
+.scroll{
+    width: 100%;
     overflow: hidden;
     white-space: nowrap;
 }
