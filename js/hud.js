@@ -1,0 +1,48 @@
+const options = {
+  timeZone: 'America/New_York',
+  hour: '2-digit',
+  minute: '2-digit',
+  second: '2-digit',
+  hour12: false
+};
+const formatter = new Intl.DateTimeFormat('en-US', options);
+
+const sessionStart = Number(sessionStorage.getItem('session_start') || Date.now());
+
+function formatUptime(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  return hours > 0
+    ? `${hours}:${pad(minutes)}:${pad(seconds)}`
+    : `${pad(minutes)}:${pad(seconds)}`;
+}
+export function initHUD() {
+  const coordsDisp = document.getElementById('coordisp');
+
+  let lastX = 0;
+  let lastY = 0;
+
+  function statusRender() {
+    const offset = new Date().getTimezoneOffset();
+    const formattedTime = formatter.format(new Date());
+    const uptime = formatUptime(Date.now() - sessionStart);
+
+    coordsDisp.textContent =
+      `session uptime: ${uptime}\n` +
+      `cursor: (${lastX}, ${lastY}) my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`
+
+  }
+
+  document.addEventListener('mousemove', (event) => {
+    lastX = event.clientX;
+    lastY = event.clientY;
+    statusRender();
+  });
+
+  statusRender();
+  setInterval(statusRender, 1000);
+}
