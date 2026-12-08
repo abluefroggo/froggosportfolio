@@ -7,6 +7,7 @@ const options = {
 };
 const formatter = new Intl.DateTimeFormat('en-US', options);
 
+
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
 }
@@ -41,9 +42,9 @@ darkModeButton.addEventListener('click', () => {
 
 
 const scramblers = document.querySelectorAll(".scrambler");
-const glyphs = ["█", "▓", "▒", "░"];
+const hashes = ["█", "▓", "▒", "░"];
 
-async function scrambleText(el, cycles = 5, delayMs = 60) {
+async function scrambleText(el, cycles = 5, delayMs = 60, glyphs = hashes) {
   const original = el.dataset.original;
   const runId = (Number(el.dataset.runId) || 0) + 1;
   el.dataset.runId = String(runId);
@@ -85,7 +86,7 @@ title.addEventListener('click', async () => {
   if (isScrambling) return;
   isScrambling = true;
   try {
-    await scrambleText(title, 2, 60);
+    await scrambleText(title, 2, 60, ["a", "b", "c", "d", "e", "f"]);
   } finally {
     await wait(800);
     title.textContent = f;
@@ -93,13 +94,44 @@ title.addEventListener('click', async () => {
   }
 })
 
+const sessionStart = Number(sessionStorage.getItem('session_start') || Date.now());
+
+function formatUptime(ms) {
+  const totalSeconds = Math.max(0, Math.floor(ms / 1000));
+  const hours = Math.floor(totalSeconds / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
+
+  const pad = (n) => String(n).padStart(2, '0');
+  return hours > 0
+    ? `${hours}:${pad(minutes)}:${pad(seconds)}`
+    : `${pad(minutes)}:${pad(seconds)}`;
+}
 
 const coordsDisp = document.getElementById('coordisp');
-document.addEventListener('mousemove', (event) => {
+
+let lastX = 0;
+let lastY = 0;
+
+function statusRender() {
   const offset = new Date().getTimezoneOffset();
-  let formattedTime = formatter.format(new Date());
-  coordsDisp.textContent = `cursor: (${event.clientX}, ${event.clientY}) my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`;
-})
+  const formattedTime = formatter.format(new Date());
+  const uptime = formatUptime(Date.now() - sessionStart);
+
+  coordsDisp.textContent =
+    `session uptime: ${uptime}\n` +
+    `cursor: (${lastX}, ${lastY}) my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`
+
+}
+
+document.addEventListener('mousemove', (event) => {
+  lastX = event.clientX;
+  lastY = event.clientY;
+  statusRender();
+});
+
+statusRender();
+setInterval(statusRender, 1000);
 
 const socialHandles = document.querySelectorAll(".social-handle");
 

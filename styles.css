@@ -254,10 +254,18 @@ p {
     font-family: "Fragment Mono", monospace;
     font-size: 13px;
     pointer-events:none;
+    text-align: right;
+    white-space: pre-line;
+}
 
+footer{
+    padding: 1rem 5%;
+    padding-bottom: 3rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
 }
 
 .colophon{
-    padding: 4rem 5%;
     font-family: "Fragment Mono", monospace;
 }

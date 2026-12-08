@@ -2,4 +2,4 @@ This is my new and updated portfolio :DDD Hopefully this one will go on the free
 
 ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧  
 
-Read [TODO.md](./TODO.md) to see what im working on.
+Read [TODO.md](./TODO.md) to see what im working on. :D
