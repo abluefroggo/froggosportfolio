@@ -20,7 +20,7 @@ const img = document.getElementById('modeImage');
 const savedTheme = localStorage.getItem('theme') || 'light';
 html.setAttribute('data-theme', savedTheme);
 if (savedTheme == 'dark') {
-  img.src = ('assets/day.png')
+  img.src = ('assets/images/day.png')
 }
 
 darkModeButton.addEventListener('click', () => {
@@ -30,11 +30,11 @@ darkModeButton.addEventListener('click', () => {
   if (currentTheme == 'dark') {
     html.setAttribute('data-theme', 'light');
     localStorage.setItem('theme', 'light');
-    img.src = ('assets/night.png');
+    img.src = ('assets/images/night.png');
   }else if (currentTheme == 'light') {
     html.setAttribute('data-theme', 'dark');
     localStorage.setItem('theme', 'dark');
-    img.src = ('assets/day.png');
+    img.src = ('assets/images/day.png');
   }
 
 })

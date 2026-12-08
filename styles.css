@@ -38,7 +38,7 @@ body::before{
     content:"";
     position: fixed;
     inset: 0;
-    background-image: url("assets/rgbStatic.gif"), url("assets/static.gif");
+    background-image: url("assets/images/rgbStatic.gif"), url("assets/images/static.gif");
     background-blend-mode: overlay;
     opacity: 0.13;
     pointer-events: none;
