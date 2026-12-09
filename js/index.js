@@ -2,6 +2,8 @@ import { initHUD } from './hud.js';
 initHUD();
 import { changeThemes } from './themes.js';
 changeThemes();
+import { trail } from './mouseTrail.js';
+trail();
 
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));

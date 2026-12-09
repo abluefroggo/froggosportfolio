@@ -22,7 +22,7 @@ function formatUptime(ms) {
 }
 export function initHUD() {
   const coordsDisp = document.getElementById('coordisp');
-
+  if (!coordsDisp) return;
   let lastX = 0;
   let lastY = 0;
 
@@ -34,7 +34,6 @@ export function initHUD() {
     coordsDisp.textContent =
       `session uptime: ${uptime}\n` +
       `cursor: (${lastX}, ${lastY}) my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`
-
   }
 
   document.addEventListener('mousemove', (event) => {

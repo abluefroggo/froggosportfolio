@@ -1,6 +1,6 @@
 - [ ] thing to do
-- [ ] Relearn web design ;-;
-- [ ] One click email copy button
+- [x] Relearn web design ;-;
+- [x] One click email copy button
 - [x] lichess profile link :p
 - [x] github
 - [x] linkedin
@@ -13,3 +13,8 @@
 - [ ] transitions for light/dark themes
 - [x] cycle characters/glyphs on text hover
 - [ ] replace static gifs with something interactive
+- [ ] implement better mobile compatability
+- [ ] put in more projects
+- [ ] less generic hero page
+- [ ] better mouse trail effect
+- [ ] graphics menu
