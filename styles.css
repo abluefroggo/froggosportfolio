@@ -279,3 +279,6 @@ footer{
     pointer-events: none;
     z-index: 10;
 }
+#quote{
+    font-size: 1px;
+}

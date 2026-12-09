@@ -94,3 +94,14 @@ socialHandles.forEach(handle => {
     }
   });
 });
+
+
+const quoteArr = [
+  "Each random passerby is living a life as vivid and complex as your own. -Koenig, Dictionary of Obscure Sorrows", 
+  "Are you afraid of the good you might do? -Victor Hugo, Les Miserables"
+];
+const quote = document.getElementById("quote");
+const randIdx = Math.floor(Math.random() * quoteArr.length);
+if (quote){
+  quote.textContent = quoteArr[randIdx];
+}
