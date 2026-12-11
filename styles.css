@@ -54,7 +54,7 @@ body::before{
 }
 
 #title{
-    font-size: clamp(5rem, 12vw, 12rem);
+    font-size: clamp(5rem, 15vw, 12rem);
     font-weight: 400;
     letter-spacing: -0.065em;
     line-height: 0.9;
@@ -74,6 +74,7 @@ body::before{
 }
 
 .bottom-div-hehe{
+    //font-size:(2rem, 7vw, 10rem);
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -113,6 +114,7 @@ p {
 
 .nav-link:hover{
     color: rgba(69, 136, 111, 1);
+    cursor: url('assets/images/cursor.png') 12 12, pointer;
 
 }
 

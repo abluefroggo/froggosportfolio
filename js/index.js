@@ -62,6 +62,11 @@ title.addEventListener('click', async () => {
   }
 })
 
+function extractHandle(raw){
+  const afterColon = raw.includes(':') ? raw.split(':').slice(1).join(':') : raw;
+  return afterColon.trim().replace(/^@+/, '');
+}
+
 const socialHandles = document.querySelectorAll(".social-handle");
 
 async function copyText(text) {
@@ -83,7 +88,7 @@ async function copyText(text) {
 socialHandles.forEach(handle => {
   handle.dataset.original = handle.textContent;
   handle.addEventListener('click', async () => {
-    const text = handle.dataset.original;
+    const text = handle.dataset.copy || extractHandle(handle.dataset.original);
     try {
       await copyText(text);
       handle.textContent = "Copied! :D";
