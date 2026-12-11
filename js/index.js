@@ -98,7 +98,8 @@ socialHandles.forEach(handle => {
 
 const quoteArr = [
   "Each random passerby is living a life as vivid and complex as your own. -Koenig, Dictionary of Obscure Sorrows", 
-  "Are you afraid of the good you might do? -Victor Hugo, Les Miserables"
+  "Are you afraid of the good you might do? -Victor Hugo, Les Miserables",
+  "Talent is important, but how one develops and nurtures it is even more so. -Terence Tao"
 ];
 const quote = document.getElementById("quote");
 const randIdx = Math.floor(Math.random() * quoteArr.length);
