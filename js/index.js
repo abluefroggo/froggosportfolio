@@ -13,25 +13,26 @@ const scramblers = document.querySelectorAll(".scrambler");
 const hashes = ["█", "▓", "▒", "░"];
 
 async function scrambleText(el, cycles = 5, delayMs = 60, glyphs = hashes) {
-  const original = el.dataset.original;
-  const runId = (Number(el.dataset.runId) || 0) + 1;
-  el.dataset.runId = String(runId);
-  for (let c = 0; c < cycles; c++) {
-    if (Number(el.dataset.runId) !== runId) return;
+  if (settingState.scrambleEnabled) {
+    const original = el.dataset.original;
+    const runId = (Number(el.dataset.runId) || 0) + 1;
+    el.dataset.runId = String(runId);
+    for (let c = 0; c < cycles; c++) {
+      if (Number(el.dataset.runId) !== runId) return;
 
-    let scrambled = "";
-    for (let i = 0; i < original.length; i++){
-      scrambled += original[i] === " "
-        ? " "
-        : glyphs[Math.floor(Math.random() * glyphs.length)];
+      let scrambled = "";
+      for (let i = 0; i < original.length; i++) {
+        scrambled += original[i] === " "
+          ? " "
+          : glyphs[Math.floor(Math.random() * glyphs.length)];
+      }
+      el.textContent = scrambled;
+      await wait(delayMs);
     }
-    el.textContent = scrambled;
-    await wait(delayMs);
+    if (Number(el.dataset.runId) === runId) {
+      el.textContent = original;
+    }
   }
-  if (Number(el.dataset.runId) === runId) {
-    el.textContent = original;
-  }
-
 }
 
 scramblers.forEach(scramble => {
@@ -115,6 +116,7 @@ if (quote){
 const settingState = {
   mouseTrail: false,
   hudVisible: true,
+  scrambleEnabled: true,
 }
 
 function applySetting(name, enabled){
@@ -127,6 +129,8 @@ function applySetting(name, enabled){
     const hud = document.getElementById("coordisp");
     if(hud) hud.style.display = enabled ? '' : 'none';
   }
+
+  if (name === "scrambleEnabled");
 }
 
 function changeSettingLabel(el, labelText, enabled){
