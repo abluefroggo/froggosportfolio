@@ -9,6 +9,8 @@
         <script type="module" src="js/index.js"></script>
     </head>
     <body>
+        <canvas id="canvas"></canvas>
+
         <main id="hero">
             <div class="titlediv">
                 <h1 id="title">E. Chen</h1><button class="img-button" id="darkMode"><img id="modeImage" src="assets/images/night.png" alt="Dark Mode"></button>
@@ -54,14 +56,14 @@
                             <span>AP Scholar w/Distinction</span>
                             <span>National Merit Commended</span>
                             <span>Scholastic Art and Writing Gold</span>
-                            <span>Singapore World Portrait Painting Competition Silver<span/>
+                            <span>Singapore World Portrait Painting Competition Silver</span>
                         </li>
                         <li class="scroll-group">
                             <span>USA Computing Olympiad Platinum Qualifier</span>
                             <span>AP Scholar w/Distinction</span>
                             <span>National Merit Commended</span>
                             <span>Scholastic Art and Writing Gold</span>
-                            <span>Singapore World Portrait Painting Competition Silver<span/>
+                            <span>Singapore World Portrait Painting Competition Silver</span>
                         </li>
                     </ul>
                 </div>
@@ -135,7 +137,7 @@
             </ul>
         </nav>
 
-        <div id="coordisp">session uptime: 00:00:00<br>cursor: (0, 0) my time: 00:00:00 (Thats 0000 off your time <3)</div>
+        <div id="coordisp">cursor: (0, 0)<br>session uptime: 00:00 my time: 00:00:00 (Thats 0000 off your time <3)</div>
 
         <hr style="opacity: 20%;" />
         <footer>
@@ -143,6 +145,23 @@
             <p style="font-size: 0.7rem;" id="quote">"meow meow" -Me </p>
             <a href="colophon.html">Colophon</a>
         </footer>
+        <div class="settings-overlay" data-open="false">
+            <div class="settings-backdrop" data-settings-backdrop></div>
+            <section class="settings-panel" role="dialog">
+                <header class="settings-header">
+                    <h2 style="font-family: 'Fragment Mono';"> Settings</h2>
+                    <button type="button" style="all: unset;" class="settings-button">
+                        X
+                    </button>
+                </header>
 
+                <div class="settings-body">
+                    <p class="setting" data-setting="mouseTrail" data-enabled="true">Mouse trail [ ]</p>
+                    <p class="setting" data-setting="hudVisible" data-enabled="true"> HUD readout [ ]</p>
+                </div>
+            </section>
+        </div>
+
+        <button class="settings-button"><img src="assets/images/settings.png" /></button>
     </body>
 </html>

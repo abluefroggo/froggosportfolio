@@ -25,6 +25,8 @@ export function initHUD() {
   if (!coordsDisp) return;
   let lastX = 0;
   let lastY = 0;
+  let lcx = 0;
+  let lcy = 0;
 
   function statusRender() {
     const offset = new Date().getTimezoneOffset();
@@ -32,8 +34,8 @@ export function initHUD() {
     const uptime = formatUptime(Date.now() - sessionStart);
 
     coordsDisp.textContent =
-      `session uptime: ${uptime}\n` +
-      `cursor: (${lastX}, ${lastY}) my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`
+      `cursor: (${lastX}, ${lastY})\n` +
+      `session uptime: ${uptime} my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`
   }
 
   document.addEventListener('mousemove', (event) => {
@@ -41,7 +43,10 @@ export function initHUD() {
     lastY = event.clientY;
     statusRender();
   });
-
+  document.addEventListener('mousedown', (event) => {
+    lcx = event.clientX;
+    lcy = event.clientY;
+  });
   statusRender();
   setInterval(statusRender, 1000);
 }

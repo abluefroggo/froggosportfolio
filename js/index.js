@@ -102,7 +102,7 @@ socialHandles.forEach(handle => {
 
 
 const quoteArr = [
-  "Each random passerby is living a life as vivid and complex as your own. -Koenig, Dictionary of Obscure Sorrows", 
+  "Each random passerby is living a life as vivid and complex as your own. -Koenig, Dictionary of Obscure Sorrows",
   "Are you afraid of the good you might do? -Victor Hugo, Les Miserables",
   "Talent is important, but how one develops and nurtures it is even more so. -Terence Tao"
 ];
@@ -110,4 +110,60 @@ const quote = document.getElementById("quote");
 const randIdx = Math.floor(Math.random() * quoteArr.length);
 if (quote){
   quote.textContent = quoteArr[randIdx];
+}
+
+const settingState = {
+  mouseTrail: false,
+  hudVisible: true,
+}
+
+function applySetting(name, enabled){
+  if(name === "mouseTrail"){
+    const canvas = document.getElementById("canvas");
+    if (canvas) canvas.style.display = enabled ? '' : 'none';
+  }
+
+  if (name === "hudVisible"){
+    const hud = document.getElementById("coordisp");
+    if(hud) hud.style.display = enabled ? '' : 'none';
+  }
+}
+
+function changeSettingLabel(el, labelText, enabled){
+  el.textContent = `${labelText} ${enabled ? '[x]' : '[ ]'}`;
+  el.dataset.enabled = String(enabled);
+}
+
+const settingEls = document.querySelectorAll('.setting[data-setting]');
+settingEls.forEach(el => {
+  const name = el.dataset.setting;
+  const base = el.textContent.replace(/\s*\[[ x]\]\s*$/i, '').trim();
+
+  if (name in settingState){
+    changeSettingLabel(el, base, settingState[name]);
+    applySetting(name, settingState[name]);
+  }
+  el.addEventListener('click', () => {
+    if (!(name in settingState)) return;
+    settingState[name] = !settingState[name];
+    changeSettingLabel(el, base, settingState[name]);
+    applySetting(name, settingState[name]);
+  });
+});
+
+
+
+
+
+const sbs = document.querySelectorAll('.settings-button');
+const so = document.querySelector('.settings-overlay');
+
+if(sbs && so){
+  sbs.forEach(sb => {
+    sb.addEventListener('click', () => {
+      const isOpen = so.dataset.open === 'true';
+      const no = !isOpen;
+      so.dataset.open = String(no);
+    });
+  });
 }
