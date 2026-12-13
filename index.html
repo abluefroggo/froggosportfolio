@@ -44,6 +44,7 @@
                     </li>
                 </ul>
             </div>
+            <img style="z-index: 12;" id="jumping-frog" src="assets/images/froggo.png" />
         </main>
 
         <hr width="80%" />
@@ -124,6 +125,10 @@ fn main(){
                 </div>
             </div>
         </section>
+        <div class="hackatime">
+            <p>Time spent on this website: </p>
+            <img src="https://hackatime-badge.hackclub.com/abluefroggo/FroggosPortfolio?label=time%20spent&color=203d2e&style=for-the-badge&logo=hackclub&logoColor=white" />
+        </div>
 
         <hr width="80%" />
 
@@ -194,27 +199,28 @@ fn main(){
             <a href="colophon.html">Colophon</a>
         </footer>
         <div class="settings-overlay" data-open="false">
-            <div class="settings-backdrop" data-settings-backdrop></div>
+            <div class="settings-toggle settings-backdrop" data-settings-backdrop></div>
             <section class="settings-panel" role="dialog">
                 <header class="settings-header">
                     <h2 style="font-family: 'Fragment Mono';"> Settings</h2>
-                    <button type="button" style="all: unset;" class="settings-button">
+                    <button type="button" class="settings-close settings-toggle">
                         X
                     </button>
                 </header>
 
                 <div class="settings-body">
+                    <p class="setting" data-setting="jumpingfroggo" data-enabled="false"> Jumping froggo [ ]</p>
                     <p class="setting" data-setting="mouseTrail" data-enabled="false">Mouse trail [ ]</p>
                     <p class="setting" data-setting="scrambleEnabled" data-enabled="true"> Scramble effect [ ]</p>
                     <p class="setting" data-setting="hudVisible" data-enabled="true"> HUD readout [ ]</p>
                     <p class="setting" data-setting="uptime" data-enabled="true">HUD: Uptime [ ]</p>
                     <p class="setting" data-setting="mytime" data-enabled="true">HUD: My time [ ]</p>
                     <p class="setting" data-setting="cursorHUD" data-enabled="true">HUD: Cursor pos [ ]</p>
-                    <p class="setting" data-setting="clicksHUD" data-enabled="true">HUD: Clicks ct [ ]</p>  
+                    <p class="setting" data-setting="clicksHUD" data-enabled="true">HUD: Clicks ct [ ]</p>
                 </div>
             </section>
         </div>
 
-        <button class="settings-button"><img src="assets/images/settings.png" /></button>
+        <button class="settings-button settings-toggle"><img src="assets/images/settings.png" /></button>
     </body>
 </html>

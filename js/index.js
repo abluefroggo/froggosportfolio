@@ -5,6 +5,7 @@ changeThemes();
 import { trail } from './mouseTrail.js';
 trail();
 import { settingState } from './state.js'
+import { jumpingFrog } from './jumpingfrog.js';
 
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -109,6 +110,12 @@ const quoteArr = [
   "Talent is important, but how one develops and nurtures it is even more so. -Terence Tao",
   "Be not afrait of going slowly, be afraid of only standing still. -Chinese Proverb",
   "I am smart enough to know that I'm dumb -Richard Feynman",
+  "You only live once, but if you do it right, once is enough -Mae West",
+  "In three words I can sum up everything I've learned about life: it goes on -Robert Frost",
+  "Live as if you were to die tomorrow. Learn as if you were to live forever. -Gandhi",
+  "We accept the love we think we deserve -Chbosky, The Perks of Being a Wallflower",
+  "Insanity is doing the same thing, over and over again, but expecting different results -Narcotics Anonymous",
+  "But how could you live and have no story to tell? -Fyodor Dostoevsky, White Nights",
 ];
 const quote = document.getElementById("quote");
 function randQuote(){
@@ -134,6 +141,12 @@ function applySetting(name, enabled){
   if (name === "hudVisible"){
     const hud = document.getElementById("coordisp");
     if(hud) hud.style.display = enabled ? '' : 'none';
+  }
+
+  if (name === "jumpingfroggo"){
+    const frog = document.getElementById("jumping-frog");
+    if(frog) frog.style.display = enabled ? '' : 'none';
+    jumpingFrog();
   }
 
 }
@@ -164,7 +177,7 @@ settingEls.forEach(el => {
 
 
 
-const sbs = document.querySelectorAll('.settings-button');
+const sbs = document.querySelectorAll('.settings-toggle');
 const so = document.querySelector('.settings-overlay');
 
 if(sbs && so){

@@ -6,4 +6,5 @@ export const settingState = {
   mytime: true,
   cursorHUD: true,
   clicksHUD: true,
+  jumpingfroggo: false,
 };

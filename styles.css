@@ -437,3 +437,14 @@ footer{
     z-index: -1;
     pointer-events: none;
 }
+.settings-close{
+    background: none;
+    font-family: "Fragment Mono";
+}
+.hackatime{
+    padding: 4rem 15%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
