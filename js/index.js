@@ -4,6 +4,7 @@ import { changeThemes } from './themes.js';
 changeThemes();
 import { trail } from './mouseTrail.js';
 trail();
+import { settingState } from './state.js'
 
 function wait(ms) {
   return new Promise(resolve => setTimeout(resolve, ms));
@@ -123,11 +124,6 @@ if (quote){
   });
 }
 
-const settingState = {
-  mouseTrail: false,
-  hudVisible: true,
-  scrambleEnabled: true,
-}
 
 function applySetting(name, enabled){
   if(name === "mouseTrail"){
@@ -140,7 +136,6 @@ function applySetting(name, enabled){
     if(hud) hud.style.display = enabled ? '' : 'none';
   }
 
-  if (name === "scrambleEnabled");
 }
 
 function changeSettingLabel(el, labelText, enabled){

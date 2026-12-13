@@ -1,0 +1,8 @@
+export const settingState = {
+  mouseTrail: false,
+  hudVisible: true,
+  scrambleEnabled: true,
+  uptime: true,
+  mytime: true,
+  cursorHUD: true,
+};

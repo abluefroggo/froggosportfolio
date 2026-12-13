@@ -1,3 +1,5 @@
+import { settingState } from './state.js'
+
 const options = {
   timeZone: 'America/New_York',
   hour: '2-digit',
@@ -32,10 +34,17 @@ export function initHUD() {
     const offset = new Date().getTimezoneOffset();
     const formattedTime = formatter.format(new Date());
     const uptime = formatUptime(Date.now() - sessionStart);
-
-    coordsDisp.textContent =
-      `cursor: (${lastX}, ${lastY})\n` +
-      `session uptime: ${uptime} my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`
+    let out = ``
+    if(settingState.cursorHUD){
+      out += `cursor: (${lastX}, ${lastY})\n`
+    }
+      if(settingState.uptime){
+      out += `session uptime: ${uptime}`;
+    }
+    if(settingState.mytime){
+      out += ` my time: ${formattedTime} (Thats ${offset - 300} off your time <3)`;
+    }
+    coordsDisp.textContent = out;
   }
 
   document.addEventListener('mousemove', (event) => {
