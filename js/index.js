@@ -105,12 +105,22 @@ socialHandles.forEach(handle => {
 const quoteArr = [
   "Each random passerby is living a life as vivid and complex as your own. -Koenig, Dictionary of Obscure Sorrows",
   "Are you afraid of the good you might do? -Victor Hugo, Les Miserables",
-  "Talent is important, but how one develops and nurtures it is even more so. -Terence Tao"
+  "Talent is important, but how one develops and nurtures it is even more so. -Terence Tao",
+  "Be not afrait of going slowly, be afraid of only standing still. -Chinese Proverb",
+  "I am smart enough to know that I'm dumb -Richard Feynman",
 ];
 const quote = document.getElementById("quote");
-const randIdx = Math.floor(Math.random() * quoteArr.length);
+function randQuote(){
+  const randIdx = Math.floor(Math.random() * quoteArr.length);
+  if (quote){
+    quote.textContent = quoteArr[randIdx];
+  }
+}
+randQuote();
 if (quote){
-  quote.textContent = quoteArr[randIdx];
+  quote.addEventListener('click', () => {
+    randQuote();
+  });
 }
 
 const settingState = {
