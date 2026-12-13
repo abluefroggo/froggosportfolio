@@ -36,6 +36,12 @@ html{
     color: var(--text-color);
 }
 
+.window-box,
+.window-box * {
+    color: rgba(228, 234, 225, 1);
+
+}
+
 body{
     margin: 0;
     background-color: var(--bg-color);

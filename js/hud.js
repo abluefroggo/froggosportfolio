@@ -23,6 +23,11 @@ function formatUptime(ms) {
     : `${pad(minutes)}:${pad(seconds)}`;
 }
 export function initHUD() {
+  let clicks = 0;
+  document.addEventListener("click", () => {
+    clicks++;
+    statusRender();
+  });
   const coordsDisp = document.getElementById('coordisp');
   if (!coordsDisp) return;
   let lastX = 0;
@@ -36,8 +41,12 @@ export function initHUD() {
     const uptime = formatUptime(Date.now() - sessionStart);
     let out = ``
     if(settingState.cursorHUD){
-      out += `cursor: (${lastX}, ${lastY})\n`
+      out += `cursor: (${lastX}, ${lastY})`
     }
+    if(settingState.clicksHUD){
+      out += ` clicks: ${clicks}`;
+    }
+    out += "\n"
       if(settingState.uptime){
       out += `session uptime: ${uptime}`;
     }

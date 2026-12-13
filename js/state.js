@@ -5,4 +5,5 @@ export const settingState = {
   uptime: true,
   mytime: true,
   cursorHUD: true,
+  clicksHUD: true,
 };

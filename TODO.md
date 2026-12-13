@@ -22,8 +22,9 @@
 - [ ] custom 404 page
 - [ ] startup sequence
 - [ ] page transition
-- [ ] click counter
-- [ ] add more options in settings menu related to hud
+- [x] click counter
+- [x] add more options in settings menu related to hud
+- [ ] add even more options in settings menu related to hud
 - [ ] sfx?
 - [ ] custom scrollbar
 - [ ] circular rolly text (specific ik but seems fun)
