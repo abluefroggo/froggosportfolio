@@ -1,4 +1,5 @@
 import { settingState } from './state.js'
+import { getFroggoCount } from './jumpingfrog.js'
 
 const options = {
   timeZone: 'America/New_York',
@@ -45,6 +46,9 @@ export function initHUD() {
     }
     if(settingState.clicksHUD){
       out += ` clicks: ${clicks}`;
+    }
+    if (settingState.jumpingfroggo) {
+      out += ` froggo clicks: ${getFroggoCount()}`
     }
     out += "\n"
       if(settingState.uptime){

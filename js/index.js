@@ -3,7 +3,9 @@ initHUD();
 import { changeThemes } from './themes.js';
 changeThemes();
 import { trail } from './mouseTrail.js';
-trail();
+//trail();
+import { ripple } from './clickRipple.js';
+ripple();
 import { settingState } from './state.js'
 import { jumpingFrog } from './jumpingfrog.js';
 
@@ -124,7 +126,9 @@ function randQuote(){
     quote.textContent = quoteArr[randIdx];
   }
 }
+
 randQuote();
+
 if (quote){
   quote.addEventListener('click', () => {
     randQuote();

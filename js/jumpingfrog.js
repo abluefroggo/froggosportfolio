@@ -1,7 +1,13 @@
+let froggos = 0;
+let initialized = false;
+
 export function jumpingFrog() {
+  if (initialized) return;
+
   const frog = document.getElementById("jumping-frog");
   if (!frog) return;
 
+  initialized = true;
   frog.style.position = 'absolute';
 
   frog.addEventListener("click", () => {
@@ -9,6 +15,10 @@ export function jumpingFrog() {
     const maxLeft = Math.max(0, window.innerWidth - frog.offsetWidth);
     frog.style.top = `${Math.random() * maxTop}px`;
     frog.style.left = `${Math.random() * maxLeft}px`;
+    froggos++;
   });
+
 }
-jumpingFrog();
+export function getFroggoCount() {
+  return froggos;
+}

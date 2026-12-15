@@ -19,7 +19,7 @@
 - [ ] better mouse trail effect
 - [x] graphics menu
 - [ ] fake terminal thingy
-- [ ] custom 404 page
+- [x] custom 404 page
 - [ ] startup sequence
 - [ ] page transition
 - [x] click counter
@@ -28,4 +28,3 @@
 - [ ] sfx?
 - [ ] custom scrollbar
 - [ ] circular rolly text (specific ik but seems fun)
-
