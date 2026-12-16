@@ -28,3 +28,4 @@
 - [ ] sfx?
 - [ ] custom scrollbar
 - [ ] circular rolly text (specific ik but seems fun)
+- [ ] ripple effect

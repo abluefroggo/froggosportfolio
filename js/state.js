@@ -1,5 +1,6 @@
 export const settingState = {
   mouseTrail: false,
+  ripples: false,
   hudVisible: true,
   scrambleEnabled: true,
   uptime: true,

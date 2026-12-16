@@ -286,7 +286,7 @@ footer{
     padding: 4rem 5%;
 }
 
-#canvas{
+canvas{
     position: fixed;
     inset: 0;
     width: 100%;

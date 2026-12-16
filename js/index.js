@@ -3,7 +3,7 @@ initHUD();
 import { changeThemes } from './themes.js';
 changeThemes();
 import { trail } from './mouseTrail.js';
-//trail();
+trail();
 import { ripple } from './clickRipple.js';
 ripple();
 import { settingState } from './state.js'
@@ -139,6 +139,11 @@ if (quote){
 function applySetting(name, enabled){
   if(name === "mouseTrail"){
     const canvas = document.getElementById("canvas");
+    if (canvas) canvas.style.display = enabled ? '' : 'none';
+  }
+
+  if (name === "ripples") {
+    const canvas = document.getElementById("canvas1");
     if (canvas) canvas.style.display = enabled ? '' : 'none';
   }
 
