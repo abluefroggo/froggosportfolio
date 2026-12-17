@@ -68,9 +68,10 @@ body::before{
 #title{
     font-size: clamp(5rem, 15vw, 12rem);
     font-weight: 500;
-    letter-spacing: 0.1em;
+    letter-spacing: -0.03em;
     line-height: 0.9;
     margin: 0;
+    text-shadow: 5px 5px 0px rgba(67, 135, 111, 0.45)
 }
 
 .section-title{
@@ -326,6 +327,7 @@ canvas{
     visibility: hidden;
     pointer-events: none;
     transition: opacity 160ms ease, visibility 160ms ease;
+    z-index: 50;
 }
 
 .settings-overlay[data-open="true"]{
@@ -447,3 +449,105 @@ canvas{
     justify-content: space-between;
     align-items: center;
 }
+
+
+/*========
+mobile
+======== */
+@media (max-width: 600px){
+    #about-div, #contact-div{
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .window-stack{
+        width: 100%;
+        max-width: 35rem;
+        margin: 2rem auto;
+    }
+
+    .window-box{
+        width: min(25rem, 85%);
+    }
+
+    .project-seciton{
+        grid-template-columns: 1fr 1.5fr;
+        gap: 0.5rem;
+    }
+
+    .project-image{
+        grid-column: 1 / -1;
+        margin-top: 1rem;
+    }
+    #navtree{
+        font-size: 1rem;
+        top: 1rem;
+        left: 5%;
+        right: 5%;
+        text-align: left;
+        
+    }
+    #navtree ul {
+        display: flex;
+        justify-content: flex-end;
+        gap: 1rem;
+        pading: 0;
+        margin: 0;
+    }
+
+    #navtree li:first-child{
+        display: none;
+    }
+    #navtree li {
+        white-space: nowrap;
+    }
+
+    #hero{
+        min-height: 100svh;
+        height: auto;
+        padding: 8rem 6% 3rem;
+        grid-template-rows: auto 1fr auto;
+    }
+    #title{
+        font-size: clamp(5rem, 19vw, 8rem);
+    }
+    #subtitle{
+        font-size: clamp(2rem, 8vw, 3.5rem);
+        margin: 3rem 0;
+    }
+    .bottom-div-hehe{
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1.5rem;
+    }
+    .bottom-div-hehe p {
+        font-size: 0.75rem;
+    }
+
+    .window-stack{
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        min-height: 0;
+        margin-top: 2rem;
+    }
+    .window-box{
+        position: relative;
+        width: 100%;
+        height: 18rem;
+    }
+    .win-1, .win-2{
+        top: auto;
+        left: auto;
+        right: auto;
+    }
+    .window-content{
+        overflow: hidden;
+    }
+    .language-logo{
+        width: 9rem;
+        height: 9rem;
+    }
+
+}
+

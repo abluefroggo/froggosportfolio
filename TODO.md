@@ -28,4 +28,9 @@
 - [ ] sfx?
 - [ ] custom scrollbar
 - [ ] circular rolly text (specific ik but seems fun)
-- [ ] ripple effect
+- [x] ripple effect
+- [ ] blinking caret to section headings
+- [ ] animate text when moving between secitons
+- [ ] scanline/grain effect on images
+- [ ] art gallery
+- [ ] hover stuff
