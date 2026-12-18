@@ -7,6 +7,10 @@
     src:url("assets/fonts/CabinetGrotesk_Complete/Fonts/OTF/CabinetGrotesk-Regular.otf");
 }
 
+
+
+
+
 html{
     scroll-behavior: smooth;
 }
@@ -548,6 +552,34 @@ mobile
         width: 9rem;
         height: 9rem;
     }
+    #projects-div{
+        padding: 3rem 5%;
+        font-size: 1.3rem;
+        line-height: 1.4;
+    }
+    .project-section{
+        grid-template-columns: 0.8fr 1.5fr;
+        gap: 0.5rem;
+        padding: 0;
+        margin-bottom: 2rem;
+    }
+    .project-section h3{
+        font-size: 0.7rem;
+        white-space: normal;
+        line-height: 1.8;
 
+    }
+    .project-image{
+        grid-column: 1 / -1;
+        width: 100%;
+        margin-top: 1rem;
+    }
+    .settings-panel{
+        width: 95%;
+        max-height: 80dvh;
+    }
+    .settings-button{
+        width: 2.5rem;
+        height: 2.5rem;
+    }
 }
-
