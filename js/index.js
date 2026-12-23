@@ -198,3 +198,7 @@ if(sbs && so){
     });
   });
 }
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && so) so.dataset.open = 'false';
+});
