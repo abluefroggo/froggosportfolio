@@ -75,7 +75,6 @@ body::before{
     letter-spacing: -0.03em;
     line-height: 0.9;
     margin: 0;
-    text-shadow: 5px 5px 0px rgba(67, 135, 111, 0.45)
 }
 
 .section-title{
@@ -94,16 +93,20 @@ body::before{
     display: flex;
     align-items: baseline;
     justify-content: space-between;
+    font-size: 0.85rem;
+
 }
 
 #subtitle{
+    font-family: "Fragment Mono", monospace;
     align-self: center;
-    font-size: clamp(2rem, 5vw, 4.5rem);
-    font-weight: 400;
-    letter-spacing: -0.045em;
-    line-height: 1.05;
+    font-size: clamp(0.75rem, 1.3vw, 2.0rem);
+    letter-spacing: 0.02em;
     margin: 0;
 }
+
+.cursor { animation: blink 1.2s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
 
 p {
     font-family: "Fragment Mono", monospace;
@@ -111,6 +114,16 @@ p {
     letter-spacing: 0.025em;
     margin:0;
 }
+
+#hero-meta{
+    font-family: "Fragment Mono", monospace;
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    font-size: 0.85rem;
+    row-gap: 0.12rem;
+    text-align: right;
+}
+
 #navtree{
     text-decoration: none;
     z-index: 11;
