@@ -13,6 +13,12 @@ Tbh going into this I kinda forgot a lot about web dev, so it was a fun project 
 ### Demo
 Its a website [https://eliaschen.xyz](https://eliaschen.xyz)
 
+### Features
+ - settings menu with lots of cool features
+ - hud type display
+ - dark and light modes (click the weird symbol next to my name in the hero)
+ - random quotes in footer
+ - And more! lots of tiny easter eggs!
 
 ദ്ദി(˵ •̀ ᴗ - ˵ ) ✧  
 
