@@ -529,8 +529,9 @@ mobile
         font-size: clamp(5rem, 19vw, 8rem);
     }
     #subtitle{
-        font-size: clamp(2rem, 8vw, 3.5rem);
-        margin: 3rem 0;
+        font-size: clamp(0.8rem, 3.2vw, 1rem);
+        margin: 1.25rem 0 0;
+        font-family: "Fragment Mono", monospace;
     }
     .bottom-div-hehe{
         flex-direction: column;
